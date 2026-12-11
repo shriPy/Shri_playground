@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Messaging Redesign — Resolution Center</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1c2230;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --pain: #f85149;
+      --fix: #3fb950;
+      --warn: #d29922;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.55; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); }
+    nav .wrap { display: flex; gap: 20px; align-items: center; height: 52px; overflow-x: auto; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    nav a:hover { color: var(--text); }
+    nav .brand { color: var(--text); font-weight: 700; margin-right: auto; }
+
+    header { padding: 72px 0 48px; border-bottom: 1px solid var(--border); }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { font-size: 40px; line-height: 1.15; margin: 10px 0 16px; color: #fff; }
+    header p.lead { font-size: 18px; color: var(--muted); max-width: 760px; }
+
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    h2 { color: #fff; font-size: 26px; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+
+    .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .card .metric { margin-top: 12px; font-size: 13px; color: var(--accent); }
+
+    .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+    .flow span.node { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    .flow span.arrow { color: var(--muted); }
+
+    .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .filters button { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 13px; }
+    .filters button.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+
+    .pain-row { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; margin-bottom: 16px; align-items: stretch; }
+    .pain-row .arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 22px; }
+    .pain, .fix { border-radius: 12px; padding: 18px 20px; border: 1px solid var(--border); background: var(--surface); }
+    .pain { border-left: 4px solid var(--pain); }
+    .fix { border-left: 4px solid var(--fix); }
+    .label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .pain .label { color: var(--pain); }
+    .fix .label { color: var(--fix); }
+    .pain h4, .fix h4 { margin: 4px 0 6px; color: #fff; font-size: 16px; }
+    .pain p, .fix p { margin: 0; font-size: 14px; color: var(--muted); }
+    .tags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+    .tag.who-customer { color: #a5d6ff; border-color: #1f6feb; }
+    .tag.who-agent { color: #d2a8ff; border-color: #8957e5; }
+    .tag.who-platform { color: #ffa657; border-color: #9e6a03; }
+    .tag.effort-s { color: var(--fix); border-color: #238636; }
+    .tag.effort-m { color: var(--warn); border-color: #9e6a03; }
+    .tag.effort-l { color: var(--pain); border-color: #da3633; }
+    .tag.action-remove { background: rgba(248,81,73,.12); color: var(--pain); border-color: #da3633; }
+    .tag.action-simplify { background: rgba(210,153,34,.12); color: var(--warn); border-color: #9e6a03; }
+    .tag.action-enhance { background: rgba(63,185,80,.12); color: var(--fix); border-color: #238636; }
+    .evidence { margin-top: 8px; font-size: 12px; color: #6e7681; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .phase ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .phase .when { font-size: 12px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+
+    .ask { background: linear-gradient(135deg, #1f6feb22, #3fb95022); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    .ask ol { margin: 10px 0 0; padding-left: 20px; }
+    footer { padding: 32px 0 64px; color: #6e7681; font-size: 13px; }
+
+    @media (max-width: 760px) {
+      h1 { font-size: 30px; }
+      .pain-row { grid-template-columns: 1fr; }
+      .pain-row .arrow { transform: rotate(90deg); height: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <span class="brand">Secure Messaging Redesign</span>
+      <a href="#objective">Objective</a>
+      <a href="#today">How it works today</a>
+      <a href="#pain">Pain points and fixes</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#ask">The ask</a>
+    </div>
+  </nav>
+
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Discovery · Help Center Resolution Center</div>
+      <h1>Make secure messaging a real conversation, not a case archive</h1>
+      <p class="lead">Secure messaging is how logged-in Help Center customers talk to us across the US, CA, UK and AU, for both Affirm and Shop Pay. Today it shows customers every case they've ever had, hides what needs their attention, and only reaches agents indirectly through case reopening. This page lays out what's wrong and how we'd fix it.</p>
+    </div>
+  </header>
+
+  <section id="objective">
+    <div class="wrap">
+      <h2>Objective</h2>
+      <p class="sub">Redesign the customer and agent experience so a customer can see what needs their attention, reply in one step, and get a faster answer. Agents should see replies as soon as they arrive.</p>
+      <div class="goals">
+        <div class="card">
+          <h3>Customers find what matters</h3>
+          <p>Show active conversations by default, with a clear status and the next step.</p>
+          <div class="metric">Measure: time to first customer reply, number of repeat contacts</div>
+        </div>
+        <div class="card">
+          <h3>Agents never miss a reply</h3>
+          <p>Treat customer replies as work items that get routed, instead of relying on case reopening as the signal.</p>
+          <div class="metric">Measure: agent response time, SLA attainment</div>
+        </div>
+        <div class="card">
+          <h3>Fewer dead ends</h3>
+          <p>Show customers what happens next when a case closes, and let them start a new request without leaving the page.</p>
+          <div class="metric">Measure: reopen rate, auto-close rate after "reply requested"</div>
+        </div>
+        <div class="card">
+          <h3>A simpler platform</h3>
+          <p>Remove the merge logic, legacy automation and unused statuses that make changes risky.</p>
+          <div class="metric">Measure: number of components and flows touched per change</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="today">
+    <div class="wrap">
+      <h2>How it works today</h2>
+      <p class="sub">Each Case can have one or more conversations, and each conversation holds the messages. Almost all of the behavior runs from one record-triggered flow that fires on every new message.</p>
+      <div class="flow">
+        <span class="node">Contact Us webform</span><span class="arrow">→</span>
+        <span class="node">Case created (taxonomy enables SM)</span><span class="arrow">→</span>
+        <span class="node">Resolution Center lists every SM case</span><span class="arrow">→</span>
+        <span class="node">Customer reply creates a conversation and message</span><span class="arrow">→</span>
+        <span class="node">Secure_Message_flow reopens and reroutes the case</span><span class="arrow">→</span>
+        <span class="node">Agent replies from the Case page</span><span class="arrow">→</span>
+        <span class="node">Email and in-app notification</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pain">
+    <div class="wrap">
+      <h2>Pain points and how to address them</h2>
+      <p class="sub">Each pain point (left) comes from how the current code behaves. The path to fix it is on the right, tagged with who it affects, the type of change, and rough effort.</p>
+      <div class="filters" id="filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="customer">Customer</button>
+        <button data-filter="agent">Agent</button>
+        <button data-filter="platform">Platform</button>
+      </div>
+      <div id="pain-list"></div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <h2>Phased path</h2>
+      <p class="sub">Start with quick wins that need little change, then redesign the inbox, then change how replies reach agents. Each phase sits behind a feature flag by region and brand.</p>
+      <div class="phases">
+        <div class="card phase">
+          <div class="when">Phase 1 · Quick wins</div>
+          <h3>Clarity and copy</h3>
+          <ul>
+            <li>Three customer-facing statuses</li>
+            <li>Closed-case message with options to reopen or start a new request</li>
+            <li>Email deep links straight to the thread</li>
+            <li>A combined "Send and…" action for agents, with inline error messages</li>
+            <li>Retire inactive workflows and the Process Builder wrapper</li>
+          </ul>
+        </div>
+        <div class="card phase">
+          <div class="when">Phase 2 · Inbox redesign</div>
+          <h3>One conversation per request</h3>
+          <ul>
+            <li>Inbox showing active requests only, with older ones under "Past requests"</li>
+            <li>One thread per case, replacing the merge display</li>
+            <li>Two-pane, mobile-first layout</li>
+            <li>Start a new request inside the inbox</li>
+            <li>Better attachments</li>
+          </ul>
+        </div>
+        <div class="card phase">
+          <div class="when">Phase 3 · Agent flow and AI</div>
+          <h3>Replies as routed work</h3>
+          <ul>
+            <li>Customer replies routed through Omni, or at least an unread badge and list view</li>
+            <li>One timeline across messages, email and chat</li>
+            <li>Templates for each region and brand</li>
+            <li>Clippy drafts replies and summarizes threads</li>
+            <li>Dashboards and error logging</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ask">
+    <div class="wrap">
+      <div class="ask">
+        <h2>The ask</h2>
+        <ol>
+          <li><strong>Support Ops:</strong> confirm the pain points and pull baseline metrics (cases per customer, reopen rate, auto-close rate).</li>
+          <li><strong>Product and Design:</strong> agree on the target inbox and the three customer-facing statuses, and assign a design partner for mockups.</li>
+          <li><strong>Agent leads:</strong> confirm which statuses can be removed (Pending, Reopened) and choose between Omni routing and an unread badge.</li>
+          <li><strong>Engineering:</strong> resource Phase 1 next sprint. It's mostly small changes with low risk.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">Draft for discussion · Contact Experience Engineering · Next: current and proposed screen mocks for each journey step.</div>
+  </footer>
+
+  <script>
+    const items = [
+      {
+        who: 'customer', action: 'remove', effort: 'm',
+        pain: ['Every case ever, in one list', 'The Resolution Center lists every case with secure messaging enabled, including old closed ones and cases that have no messages. What needs attention gets buried.'],
+        fix: ['Inbox showing active requests only', 'By default, show conversations that are open or that changed in the last 30 days. Collapse everything else under "Past requests" and drop rows for cases with no messages.'],
+        evidence: 'NF_SecureConversationsController.getCases()'
+      },
+      {
+        who: 'customer', action: 'simplify', effort: 'm',
+        pain: ['Confusing merged threads', 'When cases are merged, one case can have several conversations. The thread then shows collapsed "merged" sections that customers struggle to follow.'],
+        fix: ['One thread per request', 'Move merged messages into a single thread in time order, and retire the merge display logic.'],
+        evidence: 'orderMerge(), getMergeMsg(), Case_Victim_Id__c'
+      },
+      {
+        who: 'customer', action: 'simplify', effort: 's',
+        pain: ['Statuses customers don\'t understand', 'Customers see internal statuses (In progress, Pending, Reply requested, Reopened, Closed), and the "N days" SLA text appears in two places.'],
+        fix: ['Three statuses that tell customers what to do', 'Show "We\'re working on it", "Waiting on you" or "Resolved", with the expected reply time shown once in the thread header.'],
+        evidence: 'utilSm.colorStatus, labelDays()'
+      },
+      {
+        who: 'customer', action: 'enhance', effort: 'm',
+        pain: ['Can\'t start a new request here', 'To raise a new issue, customers have to leave the Resolution Center and go back through the Contact Us form.'],
+        fix: ['"New request" inside the inbox', 'Open the existing webform taxonomy picker in a modal. The new request then appears straight in the inbox.'],
+        evidence: 'goContactUs() → /contact-us'
+      },
+      {
+        who: 'customer', action: 'enhance', effort: 's',
+        pain: ['Surprise auto-reply on closed cases', 'A reply on a case that closed more than 10 days ago gets an automatic message and the conversation closes. The 10-day window is never shown to the customer.'],
+        fix: ['Show the options up front', 'On closed requests, replace the compose box with "Resolved. Reopen or start a new request", and say how long reopening is possible.'],
+        evidence: 'Secure_Message_flow (10-day closed branch)'
+      },
+      {
+        who: 'customer', action: 'enhance', effort: 's',
+        pain: ['"Reply requested" requests time out', 'Customers miss what the agent asked for, so the batch job sends reminders and then automatically closes the conversation.'],
+        fix: ['A clear "Waiting on you" card', 'Pin the agent\'s question to the top of the thread with inline reply and upload actions, and link straight to the thread from the reminder email.'],
+        evidence: 'NF_CaseConversationTimeTriggerBatch'
+      },
+      {
+        who: 'customer', action: 'enhance', effort: 'm',
+        pain: ['Hard to use on mobile, and attachments are hard to send', 'The three-column layout gets squeezed on mobile. Attachments are capped at 3MB total and give no preview or progress.'],
+        fix: ['Two-pane, mobile-first layout with better uploads', 'On mobile, show either the inbox or the thread, with a sticky compose bar. Add drag-and-drop, previews, checks before upload, and a review of the size limit.'],
+        evidence: 'nf_secureChatContainerComponent, nf_secureMessages'
+      },
+      {
+        who: 'customer', action: 'enhance', effort: 's',
+        pain: ['Notifications go to a generic page', 'Email and in-app notifications open the Resolution Center page, not the conversation itself.'],
+        fix: ['Deep links and better previews', 'Link straight to the thread, include the agent\'s first name and a preview of the message, and keep the wording consistent across regions.'],
+        evidence: 'Secure_Message_Send_Email, NF_CustomNotificationHandler'
+      },
+      {
+        who: 'agent', action: 'enhance', effort: 'l',
+        pain: ['Customer replies aren\'t routed work', 'Agents only find out about a reply when the case reopens and moves queue. Nothing shows that a reply is waiting.'],
+        fix: ['Route replies as work items', 'Route customer replies through Omni, or at minimum show an "Unread customer reply" badge and a list view, with a wait-time timer.'],
+        evidence: 'Reopen_Route subflow'
+      },
+      {
+        who: 'agent', action: 'simplify', effort: 's',
+        pain: ['Too many steps and statuses', 'Sending a message and setting the status (In progress, Pending, Reply requested, Close) are separate decisions in the compose modal.'],
+        fix: ['Combined "Send and…" actions', '"Send and wait for customer" and "Send and resolve". Drop Pending if usage data shows it isn\'t needed.'],
+        evidence: 'nf_agentSecureMessagesContainerComponent'
+      },
+      {
+        who: 'agent', action: 'simplify', effort: 's',
+        pain: ['Blocked when the case is New', 'Agents can\'t send while the case status is New, and only get an error toast telling them so.'],
+        fix: ['Move the case forward automatically', 'Move the case to In Progress automatically on the first send, or at least explain inline why sending is blocked.'],
+        evidence: 'caseStatusError label'
+      },
+      {
+        who: 'agent', action: 'enhance', effort: 'm',
+        pain: ['Context is spread across tabs', 'Secure messages, emails and chat transcripts appear in separate places, and merged threads show up as their own sections.'],
+        fix: ['One case timeline, with AI help', 'Show one feed across all channels. Use the existing Clippy services to summarize threads and draft replies, and add templates for each region and brand.'],
+        evidence: 'ClippyCaseMessageService'
+      },
+      {
+        who: 'platform', action: 'remove', effort: 's',
+        pain: ['Legacy automation still in place', 'Inactive workflow rules on Secure_Conversations__c, a Process Builder wrapper, and legacy file fields are all still deployed.'],
+        fix: ['Retire them after a dependency check', 'Check reports, the CRMA/Snowflake sync and Clippy for dependencies, then delete them.'],
+        evidence: 'Secure_Message_Status_Update, File_Name__c, FileLink__c'
+      },
+      {
+        who: 'platform', action: 'enhance', effort: 's',
+        pain: ['Hard to see what\'s going on', 'Send failures aren\'t logged consistently, and there\'s no dashboard for response time, reopen rate or auto-close rate.'],
+        fix: ['Logging, dashboards and a feature flag', 'Log failures to Log__c, build an ops dashboard from the existing ReplyTime fields, and gate the new experience with an AXP flag by region and brand.'],
+        evidence: 'insertMessages(), updateConversationDetails()'
+      }
+    ];
+
+    const list = document.getElementById('pain-list');
+    const actionLabel = { remove: 'Remove', simplify: 'Simplify', enhance: 'Enhance' };
+    const effortLabel = { s: 'Effort S', m: 'Effort M', l: 'Effort L' };
+
+    function render(filter) {
+      list.innerHTML = items
+        .filter(i => filter === 'all' || i.who === filter)
+        .map(i => `
+          <div class="pain-row">
+            <div class="pain">
+              <div class="label">Pain point</div>
+              <h4>${i.pain[0]}</h4>
+              <p>${i.pain[1]}</p>
+              <div class="evidence">${i.evidence}</div>
+            </div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="fix">
+              <div class="label">Path forward</div>
+              <h4>${i.fix[0]}</h4>
+              <p>${i.fix[1]}</p>
+              <div class="tags">
+                <span class="tag who-${i.who}">${i.who[0].toUpperCase() + i.who.slice(1)}</span>
+                <span class="tag action-${i.action}">${actionLabel[i.action]}</span>
+                <span class="tag effort-${i.effort}">${effortLabel[i.effort]}</span>
+              </div>
+            </div>
+          </div>`).join('');
+    }
+
+    document.getElementById('filters').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('active', b === btn));
+      render(btn.dataset.filter);
+    });
+
+    render('all');
+  </script>
+</body>
+</html>
