@@ -58,8 +58,7 @@
     .pain { border-left: 4px solid var(--pain); }
     .fix { border-left: 4px solid var(--fix); }
     .label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .pain .label { color: var(--pain); }
-    .fix .label { color: var(--fix); }
+    .pain .label { color: var(--pain); }    .fix .label { color: var(--fix); }
     .pain h4, .fix h4 { margin: 4px 0 6px; color: #fff; font-size: 16px; }
     .pain p, .fix p { margin: 0; font-size: 14px; color: var(--muted); }
     .tags { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
@@ -83,7 +82,74 @@
     .ask ol { margin: 10px 0 0; padding-left: 20px; }
     footer { padding: 32px 0 64px; color: #6e7681; font-size: 13px; }
 
+    .pain-row { cursor: pointer; }
+    .pain-row:hover .pain, .pain-row:hover .fix { border-color: var(--accent); }
+    .more { margin-top: 10px; font-size: 12px; color: var(--accent); font-weight: 600; }
+    .has-visual { color: #a5d6ff; border-color: #1f6feb; }
+
+    .backdrop { position: fixed; inset: 0; background: rgba(1,4,9,.7); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(980px, 100vw); background: var(--surface); border-left: 1px solid var(--border); transform: translateX(100%); transition: transform .25s ease; z-index: 21; overflow-y: auto; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 28px; display: flex; align-items: center; gap: 12px; z-index: 1; }
+    .drawer-head h3 { margin: 0; color: #fff; font-size: 20px; flex: 1; }
+    .drawer-head button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
+    .drawer-body { padding: 24px 28px 48px; }
+    .drawer-body h5 { color: #fff; font-size: 14px; margin: 24px 0 8px; text-transform: uppercase; letter-spacing: .06em; }
+    .drawer-body p, .drawer-body li { color: var(--muted); font-size: 14px; }
+    .drawer-body ol, .drawer-body ul { padding-left: 20px; margin: 0; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; min-width: 150px; }
+    .stat b { display: block; color: #fff; font-size: 22px; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .compare .frame-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .compare .cur .frame-label { color: var(--pain); }
+    .compare .new .frame-label { color: var(--fix); }
+    .placeholder { border: 1px dashed var(--border); border-radius: 10px; padding: 28px; text-align: center; color: #6e7681; font-size: 13px; }
+
+    /* Help Center mock styling, approximating the live Resolution Center */
+    .hc { background: #fff; color: #101820; border-radius: 10px; overflow: hidden; font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; border: 1px solid #d8dde6; }
+    .hc-top { background: #fff; border-bottom: 1px solid #e5e7eb; padding: 10px 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .hc-top .logo { color: #4a4af4; font-weight: 800; }
+    .hc-title { padding: 12px 14px 4px; font-size: 16px; font-weight: 700; }
+    .hc-list { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow: hidden; position: relative; }
+    .hc-list li { padding: 10px 14px; border-bottom: 1px solid #eef0f3; }
+    .hc-row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .hc-row .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hc-row .d { color: #6b7280; font-size: 11px; white-space: nowrap; }
+    .hc-sub { color: #6b7280; font-size: 12px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: #D4D6D7; color: #101820; white-space: nowrap; }
+    .badge.rr { background: #FEAA97; }
+    .badge.g-work { background: #e0e7ff; color: #3730a3; }
+    .badge.g-you { background: #fef3c7; color: #92400e; }
+    .badge.g-done { background: #dcfce7; color: #166534; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4a4af4; margin-right: 6px; }
+    .fade { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(transparent, #fff); }
+    .hc-link { color: #4a4af4; font-weight: 600; padding: 10px 14px; }
+    .hc-section { padding: 8px 14px; font-size: 11px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .06em; background: #f8f9fb; }
+    .hc-btn { display: inline-block; background: #4a4af4; color: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 12px; }
+    .hc-btn.ghost { background: #fff; color: #4a4af4; border: 1px solid #4a4af4; }
+    .hc-thread { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+    .msg { border-radius: 10px; padding: 10px 12px; max-width: 85%; }
+    .msg .who { font-size: 10px; font-weight: 700; color: #6b7280; margin-bottom: 3px; letter-spacing: .04em; }
+    .msg.agent { background: #f3f4f6; }
+    .msg.cust { background: #ede9fe; align-self: flex-end; }
+    .pin { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 12px; }
+    .pin b { display: block; margin-bottom: 4px; }
+    .compose { border-top: 1px solid #e5e7eb; padding: 10px 14px; color: #9ca3af; font-size: 12px; }
+    .hc-meta { padding: 10px 14px; border-bottom: 1px solid #eef0f3; font-size: 12px; color: #6b7280; }
+    .hc-meta strong { color: #101820; }
+    .email { background: #fff; color: #101820; border-radius: 10px; border: 1px solid #d8dde6; padding: 18px; font-family: Verdana, Arial, sans-serif; font-size: 12px; }
+    .email h6 { font-size: 16px; margin: 0 0 12px; }
+    .email .imgbtn { margin: 14px auto; width: 180px; height: 34px; border-radius: 6px; background: repeating-linear-gradient(45deg, #e5e7eb, #e5e7eb 6px, #f3f4f6 6px, #f3f4f6 12px); display: flex; align-items: center; justify-content: center; color: #6b7280; font-size: 10px; }
+    .email .foot { background: #F5F8FC; color: #95a5a6; font-size: 10px; padding: 8px 10px; border-radius: 4px; margin-top: 10px; }
+    .email .preview { background: #f3f4f6; border-left: 3px solid #4a4af4; padding: 8px 10px; margin: 10px 0; border-radius: 4px; }
+    .email .flag { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 10px; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+    .note { font-size: 11px; color: #6e7681; margin-top: 6px; }
+
     @media (max-width: 760px) {
+      .compare { grid-template-columns: 1fr; }
       h1 { font-size: 30px; }
       .pain-row { grid-template-columns: 1fr; }
       .pain-row .arrow { transform: rotate(90deg); height: 32px; }
@@ -180,7 +246,7 @@
           <ul>
             <li>Three customer-facing statuses</li>
             <li>Closed-case message with options to reopen or start a new request</li>
-            <li>Email deep links straight to the thread</li>
+            <li>Notification emails that preview the message and say whether a reply is needed</li>
             <li>A combined "Send and…" action for agents, with inline error messages</li>
             <li>Retire inactive workflows and the Process Builder wrapper</li>
           </ul>
@@ -229,6 +295,17 @@
     <div class="wrap">Draft for discussion · Contact Experience Engineering · Next: current and proposed screen mocks for each journey step.</div>
   </footer>
 
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h3 id="drawer-title"></h3>
+      <button id="prev-btn" aria-label="Previous pain point">← Prev</button>
+      <button id="next-btn" aria-label="Next pain point">Next →</button>
+      <button id="close-btn" aria-label="Close details">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
   <script>
     const items = [
       {
@@ -275,9 +352,9 @@
       },
       {
         who: 'customer', action: 'enhance', effort: 's',
-        pain: ['Notifications go to a generic page', 'Email and in-app notifications open the Resolution Center page, not the conversation itself.'],
-        fix: ['Deep links and better previews', 'Link straight to the thread, include the agent\'s first name and a preview of the message, and keep the wording consistent across regions.'],
-        evidence: 'Secure_Message_Send_Email, NF_CustomNotificationHandler'
+        pain: ['Notifications say nothing', 'The email only says "sign into your Affirm account to view the latest support message", with an image button. There\'s no preview and no hint whether action is needed, even though about 80% of messages come from agents.'],
+        fix: ['Notifications that carry the message', 'Include a safe preview or summary and say whether a reply is needed. Keep the existing deep link, and use a text button instead of an image.'],
+        evidence: 'NF_New_Secure_Message_Email_Notification.email, NF_CustomNotificationHandler'
       },
       {
         who: 'agent', action: 'enhance', effort: 'l',
@@ -317,18 +394,176 @@
       }
     ];
 
+    const STATS = {
+      total: '~997K',
+      closedByAgent: '896K',
+      noResponse: '26.3K',
+      agentMsgs: '1.31M',
+      custMsgs: '336K'
+    };
+
+    // Mock data is illustrative. Current-state mocks follow the live LWC markup and labels.
+    const mock = {
+      currentInbox: `
+        <div class="hc">
+          <div class="hc-top"><span class="logo">affirm</span><span>Help Center</span></div>
+          <div class="hc-title">Resolution center</div>
+          <ul class="hc-list">
+            <li><div class="hc-row"><span class="t"><span class="dot"></span>Payment issue</span><span class="badge rr">Reply requested</span></div><div class="hc-row"><span class="hc-sub">Hi Jordan, could you send a screenshot of the…</span><span class="d">Dec 9</span></div></li>
+            <li><div class="hc-row"><span class="t">Refund status</span><span class="badge">Closed</span></div><div class="hc-row"><span class="hc-sub">Your refund has been processed and should…</span><span class="d">Nov 22</span></div></li>
+            <li><div class="hc-row"><span class="t">Update payment method</span><span class="badge">In progress</span></div><div class="hc-row"><span class="hc-sub">No messages</span><span class="d"></span></div></li>
+            <li><div class="hc-row"><span class="t">Merchant dispute</span><span class="badge">Closed</span></div><div class="hc-row"><span class="hc-sub">We've closed this request. If you need…</span><span class="d">Sep 3</span></div></li>
+            <li><div class="hc-row"><span class="t">Account access</span><span class="badge">Closed</span></div><div class="hc-row"><span class="hc-sub">Your account has been unlocked.</span><span class="d">Jul 18</span></div></li>
+            <li><div class="hc-row"><span class="t">Payment issue</span><span class="badge">Closed</span></div><div class="hc-row"><span class="hc-sub">No messages</span><span class="d"></span></div></li>
+            <li><div class="hc-row"><span class="t">Refund status</span><span class="badge">Closed</span></div><div class="hc-row"><span class="hc-sub">Thanks for your patience…</span><span class="d">Mar 2</span></div></li>
+            <li><div class="hc-row"><span class="t">Purchase return</span><span class="badge">Closed</span></div><div class="hc-row"><span class="hc-sub">The merchant confirmed…</span><span class="d">Jan 11</span></div></li>
+            <div class="fade"></div>
+          </ul>
+          <div class="hc-link">Contact us about another issue</div>
+        </div>`,
+      proposedInbox: `
+        <div class="hc">
+          <div class="hc-top"><span class="logo">affirm</span><span>Help Center</span></div>
+          <div class="hc-row" style="padding:12px 14px 4px"><span style="font-size:16px;font-weight:700">Messages</span><span class="hc-btn">+ New request</span></div>
+          <div class="hc-section">Needs your reply</div>
+          <ul class="hc-list" style="max-height:none">
+            <li><div class="hc-row"><span class="t"><span class="dot"></span>Payment issue</span><span class="badge g-you">Waiting on you</span></div><div class="hc-row"><span class="hc-sub">Please send a screenshot of the charge</span><span class="d">Dec 9</span></div></li>
+          </ul>
+          <div class="hc-section">Active</div>
+          <ul class="hc-list" style="max-height:none">
+            <li><div class="hc-row"><span class="t">Update payment method</span><span class="badge g-work">We're working on it</span></div><div class="hc-row"><span class="hc-sub">Expected reply within 2 days</span><span class="d">Dec 8</span></div></li>
+          </ul>
+          <div class="hc-section">Past requests (6) ▸</div>
+        </div>`,
+      currentThread: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Payment issue</strong> · Case #08812345<br/>Typical resolution times for this type of case are usually within 3 days</div>
+          <div class="hc-thread">
+            <div class="msg agent"><div class="who">AFFIRM · MAYA</div>Thanks for reaching out. I've looked into the charge on your account.</div>
+            <div class="msg agent"><div class="who">AFFIRM · MAYA</div>To continue, could you send a screenshot of the bank statement showing the charge, and confirm the last 4 digits of the card used?</div>
+            <div class="msg agent"><div class="who">AFFIRM · MAYA</div>Following up on my previous message.</div>
+          </div>
+          <div class="compose">Type your reply (Customer Care usually responds within 1 day)</div>
+        </div>`,
+      proposedThread: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Payment issue</strong> · <span class="badge g-you">Waiting on you</span><br/>Reply by Dec 16 to keep this request open</div>
+          <div class="hc-thread">
+            <div class="pin"><b>Maya needs 2 things from you</b>
+              <div>☐ Screenshot of the bank statement showing the charge</div>
+              <div>☐ Last 4 digits of the card used</div>
+              <div style="margin-top:8px"><span class="hc-btn">Upload screenshot</span> <span class="hc-btn ghost">Reply</span></div>
+            </div>
+            <div class="msg agent"><div class="who">AFFIRM · MAYA</div>Thanks for reaching out. I've looked into the charge on your account.</div>
+          </div>
+          <div class="compose">Reply to Maya…</div>
+        </div>`,
+      currentEmail: `
+        <div class="email">
+          <h6>Maya from Affirm Support sent you a secure message!</h6>
+          <div>Hi Jordan,</div><br/>
+          <div>Please sign into your Affirm account to view the latest support message from Maya</div>
+          <div class="imgbtn">[image button: Read message]</div>
+          <div class="foot">If you need help, visit our FAQs. Payment options through Affirm are provided by these lending partners…</div>
+        </div>`,
+      proposedEmail: `
+        <div class="email">
+          <span class="flag">Reply needed by Dec 16</span>
+          <h6>Maya needs a screenshot to finish your payment request</h6>
+          <div>Hi Jordan,</div>
+          <div class="preview">"Could you send a screenshot of the bank statement showing the charge…"</div>
+          <div style="text-align:center;margin:12px 0"><span class="hc-btn">View and reply</span></div>
+          <div class="note" style="color:#6b7280">For info-only updates: "Your refund was processed. No action needed."</div>
+          <div class="foot">If you need help, visit our FAQs.</div>
+        </div>`,
+      currentStatus: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Refund status</strong> · Case #08801234 <span class="badge">Pending</span><br/>Typical resolution times for this type of case are usually within 5 days</div>
+          <ul class="hc-list" style="max-height:none">
+            <li><div class="hc-row"><span class="t">Refund status</span><span class="badge">Pending</span></div></li>
+            <li><div class="hc-row"><span class="t">Payment issue</span><span class="badge">In progress</span></div></li>
+            <li><div class="hc-row"><span class="t">Account access</span><span class="badge">Reopened</span></div></li>
+            <li><div class="hc-row"><span class="t">Merchant dispute</span><span class="badge rr">Reply requested</span></div></li>
+            <li><div class="hc-row"><span class="t">Purchase return</span><span class="badge">Closed</span></div></li>
+          </ul>
+          <div class="compose">Type your reply (Customer Care usually responds within 2 days)</div>
+        </div>`,
+      proposedStatus: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Refund status</strong> · <span class="badge g-work">We're working on it</span><br/>We'll reply by Dec 13</div>
+          <ul class="hc-list" style="max-height:none">
+            <li><div class="hc-row"><span class="t">Refund status</span><span class="badge g-work">We're working on it</span></div></li>
+            <li><div class="hc-row"><span class="t">Payment issue</span><span class="badge g-work">We're working on it</span></div></li>
+            <li><div class="hc-row"><span class="t">Account access</span><span class="badge g-work">We're working on it</span></div></li>
+            <li><div class="hc-row"><span class="t">Merchant dispute</span><span class="badge g-you">Waiting on you</span></div></li>
+            <li><div class="hc-row"><span class="t">Purchase return</span><span class="badge g-done">Resolved</span></div></li>
+          </ul>
+          <div class="compose">Reply…</div>
+        </div>`
+    };
+
+    const details = {
+      1: {
+        today: ['Customer opens the Resolution Center from the banner, an email or the webform success link.', 'getCases() returns every case with Secure_Messaging_Enabled__c = true on their account, with no date or status filter.', 'Cases with no messages still appear as rows ("No messages") so the customer can make a first reply.', 'Closed requests from months or years ago sit in the same list as the one needing a reply.'],
+        stats: [[STATS.total, 'conversations created'], ['~99%', 'are Closed'], ['~3.8K', 'currently open']],
+        current: mock.currentInbox, proposed: mock.proposedInbox,
+        questions: ['Is 30 days the right window for "active", or should we use status only?', 'Do we drop rows for cases with no messages entirely, or keep them under "Active"?', 'Should "Past requests" be searchable?']
+      },
+      2: {
+        today: ['Merging cases leaves several Secure_Conversations__c records on the surviving case.', 'orderMerge() picks a "master" thread; getMergeMsg() renders the others as collapsed sections.'],
+        questions: ['How often are cases with secure messages merged? The merge-count query failed and needs a narrower rerun.', 'Can we re-parent messages at merge time instead of at display time?']
+      },
+      3: {
+        today: ['Badges show the raw Status__c value. Only "Reply requested" gets a distinct color (#FEAA97); all others are the same grey.', 'Case status is mapped separately (On Hold → Pending, New/In Progress → In progress) in utilSm.statusCase.', 'Resolution-time text appears in the header, and reply-time text appears again in the compose placeholder.'],
+        stats: [['2,752', 'open Pending'], ['1,061', 'open In progress'], ['832', 'open Reply requested'], ['2,438', 'with no status']],
+        current: mock.currentStatus, proposed: mock.proposedStatus,
+        questions: ['Mapping: Pending, In progress and Reopened → "We\'re working on it"; Reply requested → "Waiting on you"; Closed → "Resolved". Agreed?', 'What are the 2,438 conversations with no status?']
+      },
+      4: {
+        today: ['The only path to a new request is the "Contact us about another issue" link, which leaves for /contact-us.', 'After submitting the webform, the customer is linked back to the Resolution Center.'],
+        questions: ['Can the webform taxonomy picker run inside a modal on the Resolution Center page?']
+      },
+      5: {
+        today: ['A customer reply on a closed case reopens and reroutes it if the case closed within 10 days.', 'After 10 days, Secure_Message_flow posts an automatic message from a system user and closes the conversation again.', 'The customer is never told about the 10-day window.'],
+        questions: ['How many replies come in after close each month (within and after 10 days)?']
+      },
+      6: {
+        today: ['Agent sets the conversation to "Reply requested"; the request is just another message in the thread.', 'NF_CaseConversationTimeTriggerBatch sends reminder emails, then closes the conversation with reason "No Response Closed".'],
+        stats: [[STATS.noResponse, 'auto-closed for no response'], ['2.6%', 'of all conversations'], ['832', 'open Reply requested now']],
+        current: mock.currentThread, proposed: mock.proposedThread,
+        questions: ['How many of the 26.3K auto-closed customers came back through another channel?', 'Can agents use a structured checklist when requesting info, or is free text enough?']
+      },
+      7: {
+        today: ['Desktop uses a three-column layout (list, detail, messages); mobile toggles panels.', 'Customer attachments are limited to 3MB total per message, with no preview or progress.'],
+        questions: ['What share of Resolution Center sessions are mobile?']
+      },
+      8: {
+        today: ['Agent message triggers Secure_Message_Send_Email, which picks a template by region and language.', 'The email deep-links to the thread (?sc=conversation id), but the body only says "sign in to view the latest message" with an image button.', 'Most messages are agent updates: there are about 4 agent messages for every customer message.'],
+        stats: [[STATS.agentMsgs, 'agent messages'], [STATS.custMsgs, 'customer messages'], ['~4 : 1', 'agent to customer']],
+        current: mock.currentEmail, proposed: mock.proposedEmail,
+        questions: ['What content is safe to preview in an email (compliance, PII)?', 'Can agents (or Clippy) mark a message as "reply needed" vs "info only"?']
+      },
+      9: { today: ['Customer reply fires Secure_Message_flow → Reopen_Route, which reopens the case and moves it to a queue.', 'There is no Omni work item, unread badge or list view for "customer replied".'], questions: ['Omni routing, or an unread badge and list view first?'] },
+      10: { today: ['Agent composes in a modal, then separately chooses In progress, Pending, Reply requested or Close.'], stats: [['2,752', 'open Pending'], ['832', 'open Reply requested']], questions: ['Pending is used about 3x more than Reply requested. What does it mean to agents?'] },
+      11: { today: ['Sending is blocked while Case Status = New; the agent gets an error toast (caseStatusError).'], questions: ['Is there a reason not to move the case to In Progress automatically on first send?'] },
+      12: { today: ['Secure messages, emails and chat transcripts live in separate components on the case page.', 'Clippy already merges NF_Message__c and EmailMessage for summaries.'], questions: ['Should the timeline replace the secure messaging component, or sit beside it?'] },
+      13: { today: ['Inactive workflow rules on Secure_Conversations__c, the Secure_Message_Status_Update wrapper, and legacy File_Name__c / FileLink__c fields are still deployed.'], questions: ['Owner sign-off on the reports and Snowflake sync before deleting fields.'] },
+      14: { today: ['Failures in insertMessages / updateConversationDetails are not consistently logged to Log__c.', 'No ops dashboard for response time, reopen rate or auto-close rate.'], questions: ['Who owns the dashboard: Support Ops or Engineering?'] }
+    };
+
     const list = document.getElementById('pain-list');
     const actionLabel = { remove: 'Remove', simplify: 'Simplify', enhance: 'Enhance' };
     const effortLabel = { s: 'Effort S', m: 'Effort M', l: 'Effort L' };
 
     function render(filter) {
       list.innerHTML = items
+        .map((i, idx) => ({ ...i, num: idx + 1 }))
         .filter(i => filter === 'all' || i.who === filter)
         .map(i => `
-          <div class="pain-row">
+          <div class="pain-row" id="p${i.num}" data-num="${i.num}" tabindex="0" role="button" aria-label="Open details for pain point ${i.num}">
             <div class="pain">
               <div class="label">Pain point</div>
-              <h4>${i.pain[0]}</h4>
+              <h4>${i.num}. ${i.pain[0]}</h4>
               <p>${i.pain[1]}</p>
               <div class="evidence">${i.evidence}</div>
             </div>
@@ -341,7 +576,9 @@
                 <span class="tag who-${i.who}">${i.who[0].toUpperCase() + i.who.slice(1)}</span>
                 <span class="tag action-${i.action}">${actionLabel[i.action]}</span>
                 <span class="tag effort-${i.effort}">${effortLabel[i.effort]}</span>
+                ${details[i.num] && details[i.num].current ? '<span class="tag has-visual">Has mockup</span>' : ''}
               </div>
+              <div class="more">View details →</div>
             </div>
           </div>`).join('');
     }
@@ -354,6 +591,72 @@
     });
 
     render('all');
+
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('backdrop');
+    let openNum = null;
+
+    function openDetails(num) {
+      const item = items[num - 1];
+      if (!item) return;
+      const d = details[num] || {};
+      openNum = num;
+      document.getElementById('drawer-title').textContent = `${num}. ${item.pain[0]}`;
+      const bullets = arr => `<ul>${arr.map(x => `<li>${x}</li>`).join('')}</ul>`;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="tags" style="margin-top:0">
+          <span class="tag who-${item.who}">${item.who[0].toUpperCase() + item.who.slice(1)}</span>
+          <span class="tag action-${item.action}">${actionLabel[item.action]}</span>
+          <span class="tag effort-${item.effort}">${effortLabel[item.effort]}</span>
+        </div>
+        <h5>The problem</h5><p>${item.pain[1]}</p>
+        <h5>What happens today</h5>${d.today ? bullets(d.today) : '<p>To be detailed.</p>'}
+        ${d.stats ? `<h5>Numbers (prod, last 12 months)</h5><div class="stats">${d.stats.map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>` : ''}
+        <h5>Current vs proposed</h5>
+        ${d.current
+          ? `<div class="compare"><div class="cur"><div class="frame-label">Current</div>${d.current}</div><div class="new"><div class="frame-label">Proposed</div>${d.proposed}</div></div>
+             <div class="note">Mocks are illustrative, built from the live component markup and labels. Real screenshots to follow.</div>`
+          : '<div class="placeholder">Mockup coming in a later pass</div>'}
+        <h5>Path forward</h5><p><strong style="color:#fff">${item.fix[0]}.</strong> ${item.fix[1]}</p>
+        <h5>Evidence in code</h5><p class="evidence">${item.evidence}</p>
+        ${d.questions ? `<h5>Open questions</h5>${bullets(d.questions)}` : ''}`;
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.scrollTop = 0;
+      if (location.hash !== `#${num}`) history.replaceState(null, '', `#${num}`);
+      document.getElementById('close-btn').focus();
+    }
+
+    function closeDetails() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      history.replaceState(null, '', location.pathname);
+      const row = document.getElementById(`p${openNum}`);
+      if (row) row.focus();
+      openNum = null;
+    }
+
+    list.addEventListener('click', e => {
+      const row = e.target.closest('.pain-row');
+      if (row) openDetails(Number(row.dataset.num));
+    });
+    list.addEventListener('keydown', e => {
+      const row = e.target.closest('.pain-row');
+      if (row && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openDetails(Number(row.dataset.num)); }
+    });
+    document.getElementById('close-btn').addEventListener('click', closeDetails);
+    backdrop.addEventListener('click', closeDetails);
+    document.getElementById('prev-btn').addEventListener('click', () => openDetails(openNum > 1 ? openNum - 1 : items.length));
+    document.getElementById('next-btn').addEventListener('click', () => openDetails(openNum < items.length ? openNum + 1 : 1));
+    document.addEventListener('keydown', e => {
+      if (!openNum) return;
+      if (e.key === 'Escape') closeDetails();
+      if (e.key === 'ArrowRight') document.getElementById('next-btn').click();
+      if (e.key === 'ArrowLeft') document.getElementById('prev-btn').click();
+    });
+
+    const initial = Number(location.hash.slice(1));
+    if (initial) openDetails(initial);
   </script>
 </body>
 </html>
