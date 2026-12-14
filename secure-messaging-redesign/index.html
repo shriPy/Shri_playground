@@ -147,6 +147,33 @@
     .email .preview { background: #f3f4f6; border-left: 3px solid #4a4af4; padding: 8px 10px; margin: 10px 0; border-radius: 4px; }
     .email .flag { display: inline-block; background: #fef3c7; color: #92400e; font-weight: 700; font-size: 10px; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
     .note { font-size: 11px; color: #6e7681; margin-top: 6px; }
+    .merged-divider { text-align: center; font-size: 11px; color: #6b7280; border-top: 1px dashed #d1d5db; padding-top: 6px; margin: 4px 0; }
+    .merged-collapsed { background: #f8f9fb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #6b7280; }
+    .sys-note { text-align: center; font-size: 11px; color: #6b7280; }
+    .resolved-card { border: 1px solid #bbf7d0; background: #f0fdf4; border-radius: 10px; padding: 12px; margin: 10px 14px; }
+    .resolved-card b { display: block; margin-bottom: 4px; }
+
+    /* Salesforce console mock styling (SLDS look) */
+    .sf { background: #f3f3f3; color: #181818; border-radius: 10px; overflow: hidden; font-family: "Salesforce Sans", -apple-system, Arial, sans-serif; font-size: 12px; border: 1px solid #c9c9c9; position: relative; }
+    .sf-card { background: #fff; margin: 10px; border: 1px solid #e5e5e5; border-radius: 6px; }
+    .sf-card-h { padding: 8px 12px; font-weight: 700; border-bottom: 1px solid #e5e5e5; display: flex; justify-content: space-between; align-items: center; }
+    .sf-body { padding: 10px 12px; }
+    .sf-field { border: 1px solid #c9c9c9; border-radius: 4px; padding: 8px; min-height: 48px; color: #444; background: #fff; }
+    .sf-btn { display: inline-block; border: 1px solid #c9c9c9; background: #fff; color: #0176d3; border-radius: 4px; padding: 5px 12px; font-weight: 600; font-size: 12px; }
+    .sf-btn.brand { background: #0176d3; color: #fff; border-color: #0176d3; }
+    .sf-btn.outline { border-color: #0176d3; }
+    .sf-btn.danger { border: none; color: #ba0517; background: none; }
+    .sf-overlay { position: absolute; inset: 0; background: rgba(8,7,7,.45); display: flex; align-items: center; justify-content: center; }
+    .sf-modal { background: #fff; border-radius: 6px; width: 78%; box-shadow: 0 2px 12px rgba(0,0,0,.3); }
+    .sf-modal-h { text-align: center; font-weight: 700; font-size: 14px; padding: 12px; border-bottom: 1px solid #e5e5e5; }
+    .sf-modal-b { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .sf-toast { position: absolute; top: 10px; left: 10px; right: 10px; background: #ba0517; color: #fff; border-radius: 4px; padding: 10px 12px; font-weight: 600; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .sf-path { display: flex; gap: 2px; padding: 10px; }
+    .sf-path span { flex: 1; text-align: center; padding: 5px 4px; background: #ecebea; font-size: 11px; border-radius: 3px; }
+    .sf-path span.cur { background: #0176d3; color: #fff; font-weight: 700; }
+    .sf-path span.done { background: #2e844a; color: #fff; }
+    .sf-inline { background: #f0f7ff; border: 1px solid #b0d4f1; color: #014486; border-radius: 4px; padding: 8px 10px; margin-top: 8px; font-size: 12px; }
+    .split-btn { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
     @media (max-width: 760px) {
       .compare { grid-template-columns: 1fr; }
@@ -502,6 +529,101 @@
         </div>`
     };
 
+    Object.assign(mock, {
+      currentMerged: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Merchant dispute</strong> · Case #08812001</div>
+          <div class="hc-thread">
+            <div class="msg agent"><div class="who">AFFIRM · ALEX</div>Please upload the merchant's response so we can review your dispute.</div>
+            <div class="msg cust"><div class="who">YOU</div>Attached. The merchant never shipped the item.</div>
+            <div class="merged-divider">This case was <strong>merged</strong> on Oct 14, 2026</div>
+            <div class="msg agent"><div class="who">AFFIRM · PRIYA</div>We've received your new request about this purchase.</div>
+            <div class="merged-divider">This case was <strong>merged</strong> on Oct 20, 2026</div>
+            <div class="msg agent"><div class="who">AFFIRM · SAM</div>Following up on your dispute. Can you confirm the order number?</div>
+            <div class="msg cust"><div class="who">YOU</div>Which request is this about? I already sent this.</div>
+          </div>
+          <div class="compose">Type your reply (Customer Care usually responds within 2 days)</div>
+        </div>`,
+      proposedMerged: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Merchant dispute</strong> · <span class="badge g-work">We're working on it</span><br/>All messages about this purchase, in one place</div>
+          <div class="hc-thread">
+            <div class="msg agent"><div class="who">AFFIRM · ALEX · OCT 10</div>Please upload the merchant's response so we can review your dispute.</div>
+            <div class="msg cust"><div class="who">YOU · OCT 11</div>Attached. The merchant never shipped the item.</div>
+            <div class="sys-note">Your related request from Oct 14 was combined into this one</div>
+            <div class="msg agent"><div class="who">AFFIRM · SAM · OCT 20</div>Thanks, we have your evidence. We'll update you by Oct 27.</div>
+          </div>
+          <div class="compose">Reply…</div>
+        </div>`,
+      currentClosed: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Refund status</strong> · Case #08790012 <span class="badge">Closed</span></div>
+          <div class="hc-thread">
+            <div class="msg agent"><div class="who">AFFIRM · MAYA · AUG 2</div>Your refund has been processed. It may take 5–10 business days to appear.</div>
+            <div class="msg cust"><div class="who">YOU · AUG 30</div>It's been 4 weeks and I still don't see the refund.</div>
+            <div class="msg agent"><div class="who">AFFIRM · AUG 30</div>Your previous case has been closed. Please open a new case to get more support.<br/><br/>You can make payments toward your plan at affirm.com/pay and get answers to common questions at affirm.com/help.</div>
+          </div>
+          <div class="compose">Type your reply (Customer Care usually responds within 1 day)</div>
+        </div>`,
+      proposedClosed: `
+        <div class="hc">
+          <div class="hc-meta"><strong>Refund status</strong> · <span class="badge g-done">Resolved</span></div>
+          <div class="hc-thread">
+            <div class="msg agent"><div class="who">AFFIRM · MAYA · AUG 2</div>Your refund has been processed. It may take 5–10 business days to appear.</div>
+          </div>
+          <div class="resolved-card"><b>This request was resolved on Aug 2</b>
+            Still need help? You can reopen this request until Aug 12. After that, start a new request and we'll link it to this one.
+            <div style="margin-top:10px"><span class="hc-btn">Start a new request</span></div>
+          </div>
+        </div>`,
+      currentAgentSend: `
+        <div class="sf">
+          <div class="sf-card"><div class="sf-card-h">Secure Messages <span class="sf-btn">Conversation</span></div>
+            <div class="sf-body"><div class="sf-field">Hi Jordan, could you send a screenshot of the charge?</div>
+              <div style="margin-top:8px;text-align:right"><span class="sf-btn brand">Send</span></div></div></div>
+          <div class="sf-card"><div class="sf-body" style="height:70px"></div></div>
+          <div class="sf-overlay"><div class="sf-modal">
+            <div class="sf-modal-h">Confirmation</div>
+            <div class="sf-modal-b">
+              <div style="font-size:13px">Are you sure?</div>
+              <span class="sf-btn outline">Yes, Send - Reply Requested</span>
+              <span class="sf-btn outline">Yes, Send and Close Conversation</span>
+              <span class="sf-btn outline">Yes, Send with pending status</span>
+              <span class="sf-btn danger">Cancel</span>
+            </div>
+          </div></div>
+        </div>`,
+      proposedAgentSend: `
+        <div class="sf">
+          <div class="sf-card"><div class="sf-card-h">Secure Messages <span style="font-weight:400;color:#706e6b">Customer last read: Dec 9, 4:12 PM</span></div>
+            <div class="sf-body"><div class="sf-field">Hi Jordan, could you send a screenshot of the charge?</div>
+              <div class="split-btn">
+                <span class="sf-btn brand">Send and wait for customer</span>
+                <span class="sf-btn">Send and resolve</span>
+                <span class="sf-btn">Send</span>
+              </div>
+              <div class="note" style="color:#706e6b">One click: sends the message and sets the status. No confirmation step.</div>
+            </div></div>
+          <div class="sf-card"><div class="sf-body" style="height:70px"></div></div>
+        </div>`,
+      currentBlocked: `
+        <div class="sf">
+          <div class="sf-path"><span class="cur">New</span><span>In Progress</span><span>On Hold</span><span>Closed</span></div>
+          <div class="sf-card"><div class="sf-card-h">Secure Messages</div>
+            <div class="sf-body"><div class="sf-field">Hi Jordan, thanks for reaching out…</div>
+              <div style="margin-top:8px;text-align:right"><span class="sf-btn brand">Send</span></div></div></div>
+          <div class="sf-toast">ERROR · The Case must move to "In Progress" before sending a message.</div>
+        </div>`,
+      proposedBlocked: `
+        <div class="sf">
+          <div class="sf-path"><span class="done">New</span><span class="cur">In Progress</span><span>On Hold</span><span>Closed</span></div>
+          <div class="sf-card"><div class="sf-card-h">Secure Messages</div>
+            <div class="sf-body"><div class="sf-field">Hi Jordan, thanks for reaching out…</div>
+              <div class="sf-inline">Sending will move this case to <strong>In Progress</strong>.</div>
+              <div style="margin-top:8px;text-align:right"><span class="sf-btn brand">Send</span></div></div></div>
+        </div>`
+    });
+
     const details = {
       1: {
         today: ['Customer opens the Resolution Center from the banner, an email or the webform success link.', 'getCases() returns every case with Secure_Messaging_Enabled__c = true on their account, with no date or status filter.', 'Cases with no messages still appear as rows ("No messages") so the customer can make a first reply.', 'Closed requests from months or years ago sit in the same list as the one needing a reply.'],
@@ -510,7 +632,8 @@
         questions: ['Is 30 days the right window for "active", or should we use status only?', 'Do we drop rows for cases with no messages entirely, or keep them under "Active"?', 'Should "Past requests" be searchable?']
       },
       2: {
-        today: ['Merging cases leaves several Secure_Conversations__c records on the surviving case.', 'orderMerge() picks a "master" thread; getMergeMsg() renders the others as collapsed sections.'],
+        today: ['Merging cases leaves several Secure_Conversations__c records on the surviving case.', 'orderMerge() picks a "master" thread; getMergeMsg() renders the others as separate sections, each ending with "This case was merged on [date]" (label SM_Merged).'],
+        current: mock.currentMerged, proposed: mock.proposedMerged,
         questions: ['How often are cases with secure messages merged? The merge-count query failed and needs a narrower rerun.', 'Can we re-parent messages at merge time instead of at display time?']
       },
       3: {
@@ -524,7 +647,8 @@
         questions: ['Can the webform taxonomy picker run inside a modal on the Resolution Center page?']
       },
       5: {
-        today: ['A customer reply on a closed case reopens and reroutes it if the case closed within 10 days.', 'After 10 days, Secure_Message_flow posts an automatic message from a system user and closes the conversation again.', 'The customer is never told about the 10-day window.'],
+        today: ['A customer reply on a closed case reopens and reroutes it if the case closed within 10 days.', 'After 10 days, Secure_Message_flow posts an automatic message from a system user and closes the conversation again.', 'The customer is never told about the 10-day window.', 'The auto-response text (flow template ClosedCaseResponseSecureMessageBody): "Your previous case has been closed. Please open a new case to get more support." The compose box stays open, so the customer can keep replying into a closed thread.'],
+        current: mock.currentClosed, proposed: mock.proposedClosed,
         questions: ['How many replies come in after close each month (within and after 10 days)?']
       },
       6: {
@@ -544,8 +668,8 @@
         questions: ['What content is safe to preview in an email (compliance, PII)?', 'Can agents (or Clippy) mark a message as "reply needed" vs "info only"?']
       },
       9: { today: ['Customer reply fires Secure_Message_flow → Reopen_Route, which reopens the case and moves it to a queue.', 'There is no Omni work item, unread badge or list view for "customer replied".'], questions: ['Omni routing, or an unread badge and list view first?'] },
-      10: { today: ['Agent composes in a modal, then separately chooses In progress, Pending, Reply requested or Close.'], stats: [['2,752', 'open Pending'], ['832', 'open Reply requested']], questions: ['Pending is used about 3x more than Reply requested. What does it mean to agents?'] },
-      11: { today: ['Sending is blocked while Case Status = New; the agent gets an error toast (caseStatusError).'], questions: ['Is there a reason not to move the case to In Progress automatically on first send?'] },
+      10: { today: ['Agent types the message and clicks Send.', 'A "Confirmation · Are you sure?" modal then asks them to pick one of: "Yes, Send - Reply Requested", "Yes, Send and Close Conversation", "Yes, Send with pending status", or Cancel.', 'Every message costs an extra click and a status decision, even routine updates.'], current: mock.currentAgentSend, proposed: mock.proposedAgentSend, stats: [['2,752', 'open Pending'], ['832', 'open Reply requested']], questions: ['Pending is used about 3x more than Reply requested. What does it mean to agents?'] },
+      11: { today: ['Sending is blocked while Case Status = New.', 'The agent only sees an error toast after clicking Send: "The Case must move to "In Progress" before sending a message." (label NF_CaseStatusError).', 'They then have to update the case status manually and send again.'], current: mock.currentBlocked, proposed: mock.proposedBlocked, questions: ['Is there a reason not to move the case to In Progress automatically on first send?'] },
       12: { today: ['Secure messages, emails and chat transcripts live in separate components on the case page.', 'Clippy already merges NF_Message__c and EmailMessage for summaries.'], questions: ['Should the timeline replace the secure messaging component, or sit beside it?'] },
       13: { today: ['Inactive workflow rules on Secure_Conversations__c, the Secure_Message_Status_Update wrapper, and legacy File_Name__c / FileLink__c fields are still deployed.'], questions: ['Owner sign-off on the reports and Snowflake sync before deleting fields.'] },
       14: { today: ['Failures in insertMessages / updateConversationDetails are not consistently logged to Log__c.', 'No ops dashboard for response time, reopen rate or auto-close rate.'], questions: ['Who owns the dashboard: Support Ops or Engineering?'] }
