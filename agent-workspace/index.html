@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Affirm Agent Workspace - Concept</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: -apple-system, "Segoe UI", Inter, sans-serif; background: #0b0d1f; }
+  .switch { height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #05061a; border-bottom: 1px solid #1f2342; }
+  .switch .t { color: #9aa1c0; font-size: 12px; margin-right: 10px; }
+  .switch label { cursor: pointer; padding: 6px 14px; border-radius: 6px; font-size: 12px; color: #c4c8e0; background: #13162d; }
+  input { display: none; }
+  #a:checked ~ .switch label[for=a], #s:checked ~ .switch label[for=s] { background: #4a4af4; color: #fff; }
+  iframe { display: none; width: 100%; height: calc(100% - 40px); border: 0; }
+  #a:checked ~ #fa, #s:checked ~ #fs { display: block; }
+</style>
+</head>
+<body>
+<input type="radio" name="v" id="a" checked />
+<input type="radio" name="v" id="s" />
+<div class="switch">
+  <span class="t">Affirm Agent Workspace · concept</span>
+  <label for="a">Agent view</label>
+  <label for="s">Supervisor view</label>
+</div>
+<iframe id="fa" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;title&gt;V2 - Action Assistant&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, &quot;Segoe UI&quot;, Inter, sans-serif; background: #f3f4f7; color: #1d2433; font-size: 13px; }
+  .topbar { height: 48px; background: #0d0f2b; color: #fff; display: flex; align-items: center; padding: 0 16px; gap: 16px; }
+  .topbar .logo { font-weight: 700; }
+  .topbar .tag { background: #4a4af4; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+  .topbar .tabs { display: flex; gap: 4px; margin-left: 24px; }
+  .topbar .tabs span { padding: 6px 12px; border-radius: 6px; background: #1c1f48; font-size: 12px; }
+  .topbar .tabs span.active { background: #fff; color: #0d0f2b; }
+  .topbar .right { margin-left: auto; font-size: 12px; }
+  .wrap { display: grid; grid-template-rows: 1fr 64px; height: calc(100vh - 48px); }
+  .grid { display: grid; grid-template-columns: 260px 1fr 420px; gap: 12px; padding: 12px 12px 0; min-height: 0; }
+  .card { background: #fff; border-radius: 10px; border: 1px solid #e3e6ee; padding: 14px; overflow: hidden; }
+  h3 { font-size: 11px; text-transform: uppercase; color: #7a8299; letter-spacing: .6px; margin: 14px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  .name { font-size: 18px; font-weight: 600; }
+  .muted { color: #7a8299; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin: 4px 4px 0 0; background: #eef0f6; }
+  .pill.red { background: #fde8e8; color: #b42318; }
+  .pill.green { background: #e6f6ec; color: #18794e; }
+  .pill.blue { background: #e8ecff; color: #3b3bd1; }
+  .pill.amber { background: #fff4e0; color: #a15c00; }
+  .row { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #f0f2f6; }
+  .ai-act { font-size: 12px; padding: 6px 0; border-bottom: 1px solid #f0f2f6; }
+  .ai-act b { color: #3b3bd1; }
+  .chanbar { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
+  .chanbar span { padding: 4px 10px; border-radius: 6px; background: #eef0f6; font-size: 12px; }
+  .chanbar span.on { background: #0d0f2b; color: #fff; }
+  .signals { margin-left: auto; display: flex; gap: 6px; }
+  .transcript { display: flex; flex-direction: column; gap: 10px; }
+  .line { display: grid; grid-template-columns: 70px 1fr; gap: 8px; line-height: 1.45; }
+  .line .who { font-size: 11px; font-weight: 600; color: #7a8299; padding-top: 2px; }
+  .line.agent .who { color: #4a4af4; }
+  .line.bot .who { color: #8a3ffc; }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e5484d; margin-right: 6px; }
+  .asst { display: flex; flex-direction: column; height: 100%; }
+  .asst-body { flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+  .you { align-self: flex-end; background: #eef0f6; padding: 8px 12px; border-radius: 12px; max-width: 80%; }
+  .ai { line-height: 1.5; }
+  .tool { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #5b6280; background: #f7f8fb; border-radius: 6px; padding: 6px 8px; margin: 4px 0; }
+  .tool::before { content: &quot;⚙ &quot;; }
+  .plan { border: 1px solid #d9dcf9; border-radius: 10px; padding: 10px; background: #fafaff; }
+  .plan .step { display: flex; gap: 8px; padding: 6px 0; align-items: flex-start; }
+  .box { width: 14px; height: 14px; border: 1.5px solid #4a4af4; border-radius: 3px; margin-top: 2px; flex-shrink: 0; }
+  .box.on { background: #4a4af4; }
+  .diff { font-family: ui-monospace, Menlo, monospace; font-size: 11px; background: #0f1222; color: #d6d9e6; border-radius: 8px; padding: 8px 10px; margin-top: 8px; line-height: 1.6; }
+  .diff .m { color: #ff8b8b; } .diff .p { color: #7ee2a8; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { padding: 6px 12px; border-radius: 6px; background: #eef0f6; font-size: 12px; }
+  .btn.primary { background: #4a4af4; color: #fff; }
+  .src { font-size: 11px; color: #7a8299; margin-top: 6px; }
+  .src span { text-decoration: underline; }
+  .input { border: 1px solid #dde1ea; border-radius: 10px; padding: 10px; color: #9aa1b5; margin-top: 10px; }
+  .skills { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .skills span { font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid #dde1ea; color: #5b6280; }
+  .timeline { margin: 12px; background: #fff; border: 1px solid #e3e6ee; border-radius: 10px; display: flex; align-items: center; gap: 0; padding: 0 14px; overflow: hidden; font-size: 12px; }
+  .timeline b { margin-right: 12px; font-size: 11px; color: #7a8299; text-transform: uppercase; letter-spacing: .6px; }
+  .ev { padding: 4px 10px; border-left: 2px solid #e3e6ee; white-space: nowrap; }
+  .ev.ai { border-color: #8a3ffc; } .ev.hu { border-color: #4a4af4; }
+  .note { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: #0d0f2b; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;topbar&quot;&gt;
+  &lt;span class=&quot;logo&quot;&gt;affirm&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;Agent Workspace · V2 Action Assistant&lt;/span&gt;
+  &lt;div class=&quot;tabs&quot;&gt;&lt;span class=&quot;active&quot;&gt;Marcus L. · Voice 04:12&lt;/span&gt;&lt;span&gt;Jane D. · Chat&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;right&quot;&gt;On call · Shri V.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;div class=&quot;grid&quot;&gt;
+  &lt;!-- LEFT --&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;Customer&lt;/h3&gt;
+    &lt;div class=&quot;name&quot;&gt;Marcus Lee&lt;/div&gt;
+    &lt;div class=&quot;muted&quot;&gt;+1 415 ··· 2210 · US · PT&lt;/div&gt;
+    &lt;span class=&quot;pill blue&quot;&gt;Shop Pay&lt;/span&gt;&lt;span class=&quot;pill green&quot;&gt;Voice-verified&lt;/span&gt;
+    &lt;h3&gt;Loans&lt;/h3&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;span&gt;#4821 Peloton&lt;/span&gt;&lt;span class=&quot;pill red&quot;&gt;Late 4d&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;span&gt;#5102 Apple&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Current&lt;/span&gt;&lt;/div&gt;
+    &lt;h3&gt;Already done by AI&lt;/h3&gt;
+    &lt;div class=&quot;ai-act&quot;&gt;&lt;b&gt;Decagon&lt;/b&gt; verified identity · 3:01&lt;/div&gt;
+    &lt;div class=&quot;ai-act&quot;&gt;&lt;b&gt;Decagon&lt;/b&gt; classified: duplicate payment · 3:02&lt;/div&gt;
+    &lt;div class=&quot;ai-act&quot;&gt;&lt;b&gt;Decagon&lt;/b&gt; handed off: refund &amp;gt; $50 limit · 3:03&lt;/div&gt;
+    &lt;h3&gt;Case&lt;/h3&gt;
+    &lt;div class=&quot;row&quot;&gt;&lt;span&gt;00981234&lt;/span&gt;&lt;span class=&quot;pill amber&quot;&gt;In progress&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;muted&quot;&gt;Taxonomy: Payments › Duplicate&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- CENTER --&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;chanbar&quot;&gt;&lt;span&gt;Chat&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;&lt;span class=&quot;live&quot;&gt;&lt;/span&gt;Voice&lt;/span&gt;&lt;span&gt;Secure Msg&lt;/span&gt;
+      &lt;div class=&quot;signals&quot;&gt;&lt;span class=&quot;pill amber&quot;&gt;Sentiment: frustrated&lt;/span&gt;&lt;span class=&quot;pill blue&quot;&gt;Intent: refund 0.93&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;transcript&quot;&gt;
+      &lt;div class=&quot;line bot&quot;&gt;&lt;div class=&quot;who&quot;&gt;AI agent&lt;/div&gt;&lt;div&gt;I&#x27;ve verified your identity. I&#x27;m connecting you with a specialist who can process the refund.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;line agent&quot;&gt;&lt;div class=&quot;who&quot;&gt;You&lt;/div&gt;&lt;div&gt;Hi Marcus, I see you&#x27;ve been charged twice. I&#x27;m sorting that out now.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;line&quot;&gt;&lt;div class=&quot;who&quot;&gt;Marcus&lt;/div&gt;&lt;div&gt;Yeah and it says I&#x27;m late, which isn&#x27;t fair. Can you also check that my Apple loan autopay is still on? I changed banks.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;line agent&quot;&gt;&lt;div class=&quot;who&quot;&gt;You&lt;/div&gt;&lt;div&gt;Absolutely, checking both right now.&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;line&quot;&gt;&lt;div class=&quot;who&quot;&gt;Marcus&lt;/div&gt;&lt;div class=&quot;muted&quot;&gt;speaking…&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- RIGHT: assistant --&gt;
+  &lt;div class=&quot;card asst&quot;&gt;
+    &lt;h3&gt;Assistant&lt;/h3&gt;
+    &lt;div class=&quot;asst-body&quot;&gt;
+      &lt;div class=&quot;you&quot;&gt;Refund the duplicate, fix late status, and check autopay on #5102&lt;/div&gt;
+      &lt;div class=&quot;ai&quot;&gt;
+        &lt;div class=&quot;tool&quot;&gt;payments.list(loan=4821, since=12/01)&lt;/div&gt;
+        &lt;div class=&quot;tool&quot;&gt;autopay.get(loan=5102)&lt;/div&gt;
+        Found the duplicate $84.20 (txn …a91f). Autopay on #5102 still points to the &lt;b&gt;old bank (…4410)&lt;/b&gt;, which Marcus says is closed.
+        &lt;div class=&quot;plan&quot; style=&quot;margin-top:8px&quot;&gt;
+          &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;box on&quot;&gt;&lt;/div&gt;&lt;div&gt;Refund $84.20 to original card &lt;span class=&quot;pill green&quot;&gt;auto-approved&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;box on&quot;&gt;&lt;/div&gt;&lt;div&gt;Reverse late status on #4821 &lt;span class=&quot;pill green&quot;&gt;auto-approved&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;box&quot;&gt;&lt;/div&gt;&lt;div&gt;Update autopay on #5102 to new account &lt;span class=&quot;pill amber&quot;&gt;needs customer consent&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;step&quot;&gt;&lt;div class=&quot;box on&quot;&gt;&lt;/div&gt;&lt;div&gt;Send confirmation (Shop Pay template)&lt;/div&gt;&lt;/div&gt;
+          &lt;div class=&quot;diff&quot;&gt;
+            loan#4821.status &lt;span class=&quot;m&quot;&gt;- LATE&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;+ CURRENT&lt;/span&gt;&lt;br&gt;
+            loan#4821.balance &lt;span class=&quot;m&quot;&gt;- 1,094.60&lt;/span&gt; &lt;span class=&quot;p&quot;&gt;+ 1,010.40&lt;/span&gt;&lt;br&gt;
+            refund &lt;span class=&quot;p&quot;&gt;+ $84.20 → Visa ··· 8812&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class=&quot;actions&quot;&gt;&lt;span class=&quot;btn primary&quot;&gt;Run 3 actions&lt;/span&gt;&lt;span class=&quot;btn&quot;&gt;Edit&lt;/span&gt;&lt;span class=&quot;btn&quot;&gt;Ask customer for consent&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;src&quot;&gt;Grounded in &lt;span&gt;KB-112&lt;/span&gt;, &lt;span&gt;KB-087&lt;/span&gt;, &lt;span&gt;Reg E autopay consent&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;input&quot;&gt;Ask or tell the assistant to do something…&lt;/div&gt;
+    &lt;div class=&quot;skills&quot;&gt;&lt;span&gt;/refund&lt;/span&gt;&lt;span&gt;/payoff-quote&lt;/span&gt;&lt;span&gt;/autopay&lt;/span&gt;&lt;span&gt;/escalate&lt;/span&gt;&lt;span&gt;/kb&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;timeline&quot;&gt;
+  &lt;b&gt;Timeline&lt;/b&gt;
+  &lt;span class=&quot;ev ai&quot;&gt;3:01 AI: verified ID&lt;/span&gt;
+  &lt;span class=&quot;ev ai&quot;&gt;3:02 AI: classified intent&lt;/span&gt;
+  &lt;span class=&quot;ev ai&quot;&gt;3:03 AI: handoff (limit)&lt;/span&gt;
+  &lt;span class=&quot;ev hu&quot;&gt;3:04 Shri joined call&lt;/span&gt;
+  &lt;span class=&quot;ev ai&quot;&gt;3:06 Assistant proposed 4 actions&lt;/span&gt;
+  &lt;span class=&quot;ev hu&quot;&gt;3:06 pending approval…&lt;/span&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;V2: Human tells the assistant what to do. It plans, previews changes, and runs approved actions in one place.&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<iframe id="fs" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;title&gt;V3 - Human supervises AI agents&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, &quot;Segoe UI&quot;, Inter, sans-serif; background: #0b0d1f; color: #e6e8f2; font-size: 13px; }
+  .topbar { height: 48px; display: flex; align-items: center; padding: 0 16px; gap: 16px; border-bottom: 1px solid #1f2342; }
+  .logo { font-weight: 700; }
+  .tag { background: #8a3ffc; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+  .stats { display: flex; gap: 18px; margin-left: 24px; font-size: 12px; color: #9aa1c0; }
+  .stats b { color: #fff; font-size: 14px; margin-right: 4px; }
+  .right { margin-left: auto; font-size: 12px; color: #9aa1c0; }
+  .grid { display: grid; grid-template-columns: 360px 1fr 360px; gap: 12px; padding: 12px; height: calc(100vh - 48px); }
+  .card { background: #13162d; border: 1px solid #1f2342; border-radius: 10px; padding: 14px; overflow: hidden; }
+  h3 { font-size: 11px; text-transform: uppercase; color: #7a80a6; letter-spacing: .6px; margin: 14px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  .conv { border: 1px solid #1f2342; border-radius: 8px; padding: 10px; margin-bottom: 8px; background: #0f1226; }
+  .conv.sel { border-color: #8a3ffc; background: #1a1640; }
+  .conv .top { display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .conv .n { font-weight: 600; }
+  .bar { height: 4px; background: #262a4d; border-radius: 2px; margin-top: 6px; }
+  .bar i { display: block; height: 100%; border-radius: 2px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; background: #262a4d; color: #c4c8e0; margin-right: 4px; }
+  .pill.red { background: #4a1d24; color: #ff9b9b; }
+  .pill.amber { background: #4a3615; color: #ffcc7a; }
+  .pill.green { background: #143a28; color: #7ee2a8; }
+  .pill.purple { background: #2d1d5c; color: #c9a8ff; }
+  .muted { color: #7a80a6; }
+  .head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .head .n { font-size: 17px; font-weight: 600; }
+  .trace { position: relative; padding-left: 18px; }
+  .trace::before { content: &quot;&quot;; position: absolute; left: 5px; top: 4px; bottom: 4px; width: 2px; background: #262a4d; }
+  .step { position: relative; margin-bottom: 12px; line-height: 1.45; }
+  .step::before { content: &quot;&quot;; position: absolute; left: -17px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: #8a3ffc; }
+  .step.done::before { background: #2ecc71; }
+  .step.block::before { background: #f5a623; }
+  .step .t { font-size: 11px; color: #7a80a6; }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 11px; background: #0b0d1f; border-radius: 6px; padding: 6px 8px; margin-top: 4px; color: #b6bce0; }
+  .ask { border: 1px solid #f5a623; background: #2a2210; border-radius: 10px; padding: 12px; margin-top: 6px; }
+  .ask .q { font-weight: 600; margin-bottom: 6px; color: #ffcc7a; }
+  .btns { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { padding: 6px 12px; border-radius: 6px; background: #262a4d; font-size: 12px; }
+  .btn.p { background: #8a3ffc; color: #fff; }
+  .btn.g { background: #1f7a4d; color: #fff; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1f2342; }
+  .mini { background: #0f1226; border-radius: 8px; padding: 10px; line-height: 1.5; margin-bottom: 8px; }
+  .mini b { color: #c9a8ff; }
+  .learn { border: 1px solid #2d1d5c; border-radius: 8px; padding: 10px; margin-top: 8px; background: #17133a; line-height: 1.45; }
+  .note { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: #8a3ffc; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;topbar&quot;&gt;
+  &lt;span class=&quot;logo&quot;&gt;affirm&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;Agent Workspace · V3 Supervising AI&lt;/span&gt;
+  &lt;div class=&quot;stats&quot;&gt;&lt;span&gt;&lt;b&gt;42&lt;/b&gt;AI handling&lt;/span&gt;&lt;span&gt;&lt;b&gt;3&lt;/b&gt;need you&lt;/span&gt;&lt;span&gt;&lt;b&gt;96%&lt;/b&gt;resolved w/o human today&lt;/span&gt;&lt;span&gt;&lt;b&gt;1&lt;/b&gt;live with you&lt;/span&gt;&lt;/div&gt;
+  &lt;div class=&quot;right&quot;&gt;Shri V. · Specialist · Payments&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;grid&quot;&gt;
+  &lt;!-- LEFT: fleet of AI conversations --&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;Needs you (3)&lt;/h3&gt;
+    &lt;div class=&quot;conv sel&quot;&gt;
+      &lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;n&quot;&gt;Marcus Lee&lt;/span&gt;&lt;span class=&quot;pill amber&quot;&gt;Approval&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;muted&quot;&gt;Refund $84.20 + autopay change · Voice&lt;/div&gt;
+      &lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:80%;background:#f5a623&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;conv&quot;&gt;
+      &lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;n&quot;&gt;Priya S.&lt;/span&gt;&lt;span class=&quot;pill red&quot;&gt;Low confidence&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;muted&quot;&gt;Possible fraud on new loan · Chat · UK&lt;/div&gt;
+      &lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:38%;background:#e5484d&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;conv&quot;&gt;
+      &lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;n&quot;&gt;Tom R.&lt;/span&gt;&lt;span class=&quot;pill red&quot;&gt;Escalation&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;muted&quot;&gt;Credit bureau dispute (eOscar) · SM&lt;/div&gt;
+      &lt;div class=&quot;bar&quot;&gt;&lt;i style=&quot;width:55%;background:#e5484d&quot;&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;h3&gt;AI handling (sample)&lt;/h3&gt;
+    &lt;div class=&quot;conv&quot;&gt;&lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;n&quot;&gt;Alex K.&lt;/span&gt;&lt;span class=&quot;pill green&quot;&gt;0.97&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;muted&quot;&gt;Payoff quote sent · resolving&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;conv&quot;&gt;&lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;n&quot;&gt;Sofia M.&lt;/span&gt;&lt;span class=&quot;pill green&quot;&gt;0.94&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;muted&quot;&gt;Due date change · CA&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;conv&quot;&gt;&lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;n&quot;&gt;Liam W.&lt;/span&gt;&lt;span class=&quot;pill green&quot;&gt;0.91&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;muted&quot;&gt;Autopay update · AU&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- CENTER: AI work trace --&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;div class=&quot;head&quot;&gt;&lt;span class=&quot;n&quot;&gt;Marcus Lee&lt;/span&gt;&lt;span class=&quot;pill purple&quot;&gt;Shop Pay&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Voice 04:12&lt;/span&gt;&lt;span class=&quot;pill amber&quot;&gt;Waiting on you&lt;/span&gt;&lt;/div&gt;
+    &lt;h3&gt;What the AI agent did&lt;/h3&gt;
+    &lt;div class=&quot;trace&quot;&gt;
+      &lt;div class=&quot;step done&quot;&gt;&lt;div class=&quot;t&quot;&gt;3:01 · identity&lt;/div&gt;Verified identity via voice + last 4 SSN.&lt;/div&gt;
+      &lt;div class=&quot;step done&quot;&gt;&lt;div class=&quot;t&quot;&gt;3:02 · investigate&lt;/div&gt;Found duplicate $84.20 payment on loan #4821.
+        &lt;div class=&quot;code&quot;&gt;payments.list(loan=4821) → 2 matches, 112s apart&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;step done&quot;&gt;&lt;div class=&quot;t&quot;&gt;3:03 · act&lt;/div&gt;Reversed late status on #4821 (within auto limit).
+        &lt;div class=&quot;code&quot;&gt;loan.status LATE → CURRENT · policy KB-087&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;step done&quot;&gt;&lt;div class=&quot;t&quot;&gt;3:04 · act&lt;/div&gt;Autopay on #5102 switched to new bank; customer gave verbal consent (recorded).&lt;/div&gt;
+      &lt;div class=&quot;step block&quot;&gt;&lt;div class=&quot;t&quot;&gt;3:05 · blocked&lt;/div&gt;Refund $84.20 exceeds AI limit ($50).
+        &lt;div class=&quot;ask&quot;&gt;
+          &lt;div class=&quot;q&quot;&gt;Approve refund of $84.20 to Visa ··· 8812?&lt;/div&gt;
+          AI confidence 0.95 · matches KB-112 · no prior refunds in 12 months
+          &lt;div class=&quot;btns&quot;&gt;&lt;span class=&quot;btn g&quot;&gt;Approve&lt;/span&gt;&lt;span class=&quot;btn&quot;&gt;Edit amount&lt;/span&gt;&lt;span class=&quot;btn p&quot;&gt;Take over call&lt;/span&gt;&lt;span class=&quot;btn&quot;&gt;Reject&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- RIGHT: context + learning --&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;Customer snapshot&lt;/h3&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Tenure&lt;/span&gt;&lt;span&gt;3 yrs&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Active loans&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Refunds (12 mo)&lt;/span&gt;&lt;span&gt;0&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Risk&lt;/span&gt;&lt;span class=&quot;pill green&quot;&gt;Low&lt;/span&gt;&lt;/div&gt;
+    &lt;h3&gt;Ask the assistant&lt;/h3&gt;
+    &lt;div class=&quot;mini&quot;&gt;&lt;b&gt;You:&lt;/b&gt; Any reason not to approve?&lt;br&gt;&lt;b&gt;AI:&lt;/b&gt; No. Duplicate is clear, from the same card, 112s apart. Similar cases approved 99.4% of the time.&lt;/div&gt;
+    &lt;h3&gt;Learning&lt;/h3&gt;
+    &lt;div class=&quot;learn&quot;&gt;&lt;b&gt;Policy suggestion&lt;/b&gt;&lt;br&gt;You approved 31 duplicate refunds under $100 this month with no reversals. Raise AI limit for this skill to $100?&lt;div class=&quot;btns&quot;&gt;&lt;span class=&quot;btn&quot;&gt;Propose to ops&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;learn&quot;&gt;&lt;b&gt;Coaching&lt;/b&gt;&lt;br&gt;Priya S. case is a new fraud pattern. 3-min micro-lesson available after resolving.&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;V3: AI agents run whole cases. The human handles exceptions, approves, and tunes the system.&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</body>
+</html>
