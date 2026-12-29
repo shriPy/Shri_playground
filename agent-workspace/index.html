@@ -41,7 +41,25 @@
   .topbar .tabs span { padding: 6px 12px; border-radius: 6px; background: #1c1f48; font-size: 12px; }
   .topbar .tabs span.active { background: #fff; color: #0d0f2b; }
   .topbar .right { margin-left: auto; font-size: 12px; }
-  .wrap { display: grid; grid-template-rows: 1fr 64px; height: calc(100vh - 48px); }
+  .wrap { display: grid; grid-template-rows: 1fr 44px 210px; height: calc(100vh - 48px); }
+  .work { margin: 0 12px 12px; background: #fff; border: 1px solid #e3e6ee; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .work input { display: none; }
+  .wtabs { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-bottom: 1px solid #eef0f6; }
+  .wtabs b { font-size: 11px; color: #7a8299; text-transform: uppercase; letter-spacing: .6px; margin-right: 10px; }
+  .wtabs label { cursor: pointer; padding: 4px 12px; border-radius: 6px; font-size: 12px; background: #eef0f6; }
+  .wtabs .sum { margin-left: auto; font-size: 12px; color: #7a8299; }
+  #wa:checked ~ .wtabs label[for=wa], #wh:checked ~ .wtabs label[for=wh] { background: #0d0f2b; color: #fff; }
+  .wpane { display: none; overflow: hidden; padding: 8px 12px; }
+  #wa:checked ~ #pa, #wh:checked ~ #ph { display: block; }
+  .wtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .wtable th { text-align: left; font-size: 10px; text-transform: uppercase; color: #7a8299; font-weight: 600; padding: 4px 8px; letter-spacing: .5px; }
+  .wtable td { padding: 6px 8px; border-top: 1px solid #f0f2f6; white-space: nowrap; }
+  .wtable tr.now td { background: #f5f5ff; }
+  .ch { display: inline-block; width: 22px; text-align: center; }
+  .tax { color: #3b3bd1; }
+  .presence { display: flex; align-items: center; gap: 6px; border: 1px solid #cfe9d9; background: #effaf3; color: #18794e; font-weight: 600; font-size: 12px; padding: 4px 10px; border-radius: 6px; margin-right: 14px; }
+  .presence i { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; }
+  .presence small { font-weight: 400; color: #5b8a6e; margin-left: 6px; }
   .grid { display: grid; grid-template-columns: 260px 1fr 420px; gap: 12px; padding: 12px 12px 0; min-height: 0; }
   .card { background: #fff; border-radius: 10px; border: 1px solid #e3e6ee; padding: 14px; overflow: hidden; }
   h3 { font-size: 11px; text-transform: uppercase; color: #7a8299; letter-spacing: .6px; margin: 14px 0 8px; }
@@ -90,14 +108,14 @@
   .timeline b { margin-right: 12px; font-size: 11px; color: #7a8299; text-transform: uppercase; letter-spacing: .6px; }
   .ev { padding: 4px 10px; border-left: 2px solid #e3e6ee; white-space: nowrap; }
   .ev.ai { border-color: #8a3ffc; } .ev.hu { border-color: #4a4af4; }
-  .note { position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: #0d0f2b; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; }
+  .note { display: none; position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); background: #0d0f2b; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;topbar&quot;&gt;
   &lt;span class=&quot;logo&quot;&gt;affirm&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;Agent Workspace · V2 Action Assistant&lt;/span&gt;
   &lt;div class=&quot;tabs&quot;&gt;&lt;span class=&quot;active&quot;&gt;Marcus L. · Voice 04:12&lt;/span&gt;&lt;span&gt;Jane D. · Chat&lt;/span&gt;&lt;/div&gt;
-  &lt;div class=&quot;right&quot;&gt;On call · Shri V.&lt;/div&gt;
+  &lt;div class=&quot;right&quot;&gt;Shri V.&lt;/div&gt;
 &lt;/div&gt;
 
 &lt;div class=&quot;wrap&quot;&gt;
@@ -171,6 +189,38 @@
   &lt;span class=&quot;ev hu&quot;&gt;3:04 Shri joined call&lt;/span&gt;
   &lt;span class=&quot;ev ai&quot;&gt;3:06 Assistant proposed 4 actions&lt;/span&gt;
   &lt;span class=&quot;ev hu&quot;&gt;3:06 pending approval…&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;work&quot;&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;w&quot; id=&quot;wa&quot; checked /&gt;
+  &lt;input type=&quot;radio&quot; name=&quot;w&quot; id=&quot;wh&quot; /&gt;
+  &lt;div class=&quot;wtabs&quot;&gt;
+    &lt;span class=&quot;presence&quot;&gt;&lt;i&gt;&lt;/i&gt;Available · Voice &amp;amp; Cases ▾&lt;small&gt;in status 1h 12m&lt;/small&gt;&lt;/span&gt;
+    &lt;b&gt;My work items&lt;/b&gt;
+    &lt;label for=&quot;wa&quot;&gt;Active (4)&lt;/label&gt;
+    &lt;label for=&quot;wh&quot;&gt;History · today (14)&lt;/label&gt;
+    &lt;span class=&quot;sum&quot;&gt;Avg handle 6m 40s · 12 resolved · 2 transferred · Capacity 1 voice + 3 cases&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wpane&quot; id=&quot;pa&quot;&gt;
+    &lt;table class=&quot;wtable&quot;&gt;
+      &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;Customer&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Classification&lt;/th&gt;&lt;th&gt;Priority&lt;/th&gt;&lt;th&gt;Status&lt;/th&gt;&lt;th&gt;Wait / SLA&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr class=&quot;now&quot;&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;📞&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;Marcus Lee&lt;/b&gt;&lt;/td&gt;&lt;td&gt;Voice · Case 00981234&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Payments › Duplicate payment › Refund&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill amber&quot;&gt;High&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill blue&quot;&gt;On call 04:12&lt;/span&gt;&lt;/td&gt;&lt;td&gt;—&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;✉️&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Jane Doe&lt;/td&gt;&lt;td&gt;Secure Msg · Case 00981302&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Loan servicing › Late fee › Waiver request&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill&quot;&gt;Medium&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill amber&quot;&gt;Awaiting your reply&lt;/span&gt;&lt;/td&gt;&lt;td&gt;SLA 38m&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;📥&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Priya Shah&lt;/td&gt;&lt;td&gt;Next in queue · Case 00981355&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Disputes › Item not received › Merchant&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill amber&quot;&gt;High&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill&quot;&gt;Routing to you next&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Waiting 2m&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;📥&lt;/span&gt;&lt;/td&gt;&lt;td&gt;Tom Reyes&lt;/td&gt;&lt;td&gt;Queued · Case 00981361&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Credit reporting › Bureau dispute › eOscar&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill red&quot;&gt;Urgent&lt;/span&gt;&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill&quot;&gt;Queued (2nd)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;SLA 3h&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;wpane&quot; id=&quot;ph&quot;&gt;
+    &lt;table class=&quot;wtable&quot;&gt;
+      &lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;Time&lt;/th&gt;&lt;th&gt;Customer&lt;/th&gt;&lt;th&gt;Item&lt;/th&gt;&lt;th&gt;Classification&lt;/th&gt;&lt;th&gt;Outcome&lt;/th&gt;&lt;th&gt;Handle&lt;/th&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;💬&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2:48pm&lt;/td&gt;&lt;td&gt;Alex Kim&lt;/td&gt;&lt;td&gt;Chat · 00981190&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Payments › Payoff quote&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill green&quot;&gt;Resolved (AI assisted)&lt;/span&gt;&lt;/td&gt;&lt;td&gt;4m 10s&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;📞&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2:31pm&lt;/td&gt;&lt;td&gt;Sofia Martín&lt;/td&gt;&lt;td&gt;Voice · 00981177&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Loan servicing › Due date change&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill green&quot;&gt;Resolved&lt;/span&gt;&lt;/td&gt;&lt;td&gt;7m 55s&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;✉️&lt;/span&gt;&lt;/td&gt;&lt;td&gt;2:12pm&lt;/td&gt;&lt;td&gt;Liam Walsh&lt;/td&gt;&lt;td&gt;Secure Msg · 00981140&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Account › Autopay update&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill green&quot;&gt;Resolved&lt;/span&gt;&lt;/td&gt;&lt;td&gt;3m 02s&lt;/td&gt;&lt;/tr&gt;
+      &lt;tr&gt;&lt;td&gt;&lt;span class=&quot;ch&quot;&gt;📞&lt;/span&gt;&lt;/td&gt;&lt;td&gt;1:50pm&lt;/td&gt;&lt;td&gt;Grace Liu&lt;/td&gt;&lt;td&gt;Voice · 00981121&lt;/td&gt;&lt;td class=&quot;tax&quot;&gt;Fraud › Unrecognized loan&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;pill amber&quot;&gt;Transferred to Fraud Ops&lt;/span&gt;&lt;/td&gt;&lt;td&gt;9m 30s&lt;/td&gt;&lt;/tr&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;note&quot;&gt;V2: Human tells the assistant what to do. It plans, previews changes, and runs approved actions in one place.&lt;/div&gt;
