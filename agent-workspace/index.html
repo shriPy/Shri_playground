@@ -10,18 +10,21 @@
   .switch .t { color: #9aa1c0; font-size: 12px; margin-right: 10px; }
   .switch label { cursor: pointer; padding: 6px 14px; border-radius: 6px; font-size: 12px; color: #c4c8e0; background: #13162d; }
   input { display: none; }
-  #a:checked ~ .switch label[for=a], #s:checked ~ .switch label[for=s] { background: #4a4af4; color: #fff; }
+  #a:checked ~ .switch label[for=a], #s:checked ~ .switch label[for=s], #n:checked ~ .switch label[for=n] { background: #4a4af4; color: #fff; }
+  .badge { background: #e5484d; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 10px; margin-left: 6px; }
   iframe { display: none; width: 100%; height: calc(100% - 40px); border: 0; }
-  #a:checked ~ #fa, #s:checked ~ #fs { display: block; }
+  #a:checked ~ #fa, #s:checked ~ #fs, #n:checked ~ #fn { display: block; }
 </style>
 </head>
 <body>
 <input type="radio" name="v" id="a" checked />
 <input type="radio" name="v" id="s" />
+<input type="radio" name="v" id="n" />
 <div class="switch">
   <span class="t">Affirm Agent Workspace · concept</span>
   <label for="a">Agent view</label>
   <label for="s">Supervisor view</label>
+  <label for="n">Announcements<span class="badge">4</span></label>
 </div>
 <iframe id="fa" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
@@ -295,6 +298,135 @@
   &lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;note&quot;&gt;V3: AI agents run whole cases. The human handles exceptions, approves, and tunes the system.&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+<iframe id="fn" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot; /&gt;
+&lt;title&gt;Announcements&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, &quot;Segoe UI&quot;, Inter, sans-serif; background: #f3f4f7; color: #1d2433; font-size: 13px; }
+  .topbar { height: 48px; background: #0d0f2b; color: #fff; display: flex; align-items: center; padding: 0 16px; gap: 16px; }
+  .logo { font-weight: 700; }
+  .tag { background: #4a4af4; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+  .right { margin-left: auto; font-size: 12px; display: flex; gap: 14px; align-items: center; }
+  .bell { position: relative; }
+  .bell i { position: absolute; top: -6px; right: -10px; background: #e5484d; color: #fff; font-style: normal; font-size: 10px; border-radius: 8px; padding: 0 5px; }
+  .banner { margin: 12px 12px 0; background: #fde8e8; border: 1px solid #f5b5b5; color: #8a1c1c; border-radius: 10px; padding: 10px 14px; display: flex; gap: 12px; align-items: center; }
+  .banner b { white-space: nowrap; }
+  .banner .btn { margin-left: auto; background: #b42318; color: #fff; }
+  .grid { display: grid; grid-template-columns: 220px 1fr 380px; gap: 12px; padding: 12px; height: calc(100vh - 48px - 60px); }
+  .card { background: #fff; border-radius: 10px; border: 1px solid #e3e6ee; padding: 14px; overflow: hidden; }
+  h3 { font-size: 11px; text-transform: uppercase; color: #7a8299; letter-spacing: .6px; margin: 14px 0 8px; }
+  h3:first-child { margin-top: 0; }
+  .f { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 6px; margin-bottom: 2px; }
+  .f.on { background: #eef0ff; color: #3b3bd1; font-weight: 600; }
+  .f span:last-child { color: #7a8299; font-size: 12px; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; margin-right: 4px; background: #eef0f6; }
+  .pill.red { background: #fde8e8; color: #b42318; }
+  .pill.amber { background: #fff4e0; color: #a15c00; }
+  .pill.green { background: #e6f6ec; color: #18794e; }
+  .pill.blue { background: #e8ecff; color: #3b3bd1; }
+  .pill.purple { background: #f0e8ff; color: #6b2fd1; }
+  .item { border: 1px solid #e3e6ee; border-radius: 10px; padding: 12px; margin-bottom: 10px; display: grid; grid-template-columns: 6px 1fr; gap: 12px; }
+  .item.sel { border-color: #4a4af4; box-shadow: 0 0 0 2px #e8ecff; }
+  .item .bar { border-radius: 3px; }
+  .item .t { font-weight: 600; font-size: 14px; margin: 4px 0; }
+  .item .meta { color: #7a8299; font-size: 12px; }
+  .unread .t::before { content: &quot;● &quot;; color: #4a4af4; }
+  .detail h2 { font-size: 18px; margin: 8px 0; }
+  .detail p { line-height: 1.55; margin-bottom: 10px; }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #f0f2f6; }
+  .ai { background: #f7f7ff; border: 1px dashed #b8b8f5; border-radius: 10px; padding: 10px; margin-top: 12px; line-height: 1.5; }
+  .ai b { color: #3b3bd1; font-size: 11px; display: block; margin-bottom: 4px; }
+  .attest { border: 1px solid #d9dcf9; border-radius: 10px; padding: 12px; margin-top: 12px; }
+  .chk { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .box { width: 14px; height: 14px; border: 1.5px solid #4a4af4; border-radius: 3px; }
+  .btn { display: inline-block; padding: 6px 12px; border-radius: 6px; background: #eef0f6; font-size: 12px; }
+  .btn.p { background: #4a4af4; color: #fff; }
+  .src { font-size: 11px; color: #7a8299; margin-top: 12px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;topbar&quot;&gt;
+  &lt;span class=&quot;logo&quot;&gt;affirm&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;Agent Workspace · Announcements&lt;/span&gt;
+  &lt;div class=&quot;right&quot;&gt;&lt;span class=&quot;bell&quot;&gt;🔔&lt;i&gt;4&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Shri V. · Customer Ops · US&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;banner&quot;&gt;
+  &lt;b&gt;⚠ Active incident&lt;/b&gt;
+  &lt;span&gt;Card payments delayed: Affirm Card transactions may show as &quot;pending&quot; for up to 2 hours. Don&#x27;t submit disputes for pending charges.&lt;/span&gt;
+  &lt;span class=&quot;btn&quot;&gt;View &amp;amp; script&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;grid&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;Inbox&lt;/h3&gt;
+    &lt;div class=&quot;f on&quot;&gt;&lt;span&gt;All&lt;/span&gt;&lt;span&gt;9&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;Unread&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;Needs attestation&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;h3&gt;Type&lt;/h3&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;🚨 Incidents&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;📣 Notifications&lt;/span&gt;&lt;span&gt;4&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;✅ Attestations&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;🕵 Fraud trends&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;/div&gt;
+    &lt;h3&gt;Targeted to you by&lt;/h3&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;Team: Customer Ops&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;Geo: US&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;f&quot;&gt;&lt;span&gt;Skill: Payments&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;Announcements&lt;/h3&gt;
+    &lt;div class=&quot;item sel unread&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;background:#e5484d&quot;&gt;&lt;/div&gt;&lt;div&gt;
+      &lt;span class=&quot;pill red&quot;&gt;Incident · Ongoing&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Affirm Card&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;US, CA&lt;/span&gt;
+      &lt;div class=&quot;t&quot;&gt;Card payments delayed&lt;/div&gt;
+      &lt;div class=&quot;meta&quot;&gt;Systems: Card processor, Servicing · Started 2:40pm PT · from Incident Mgmt&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;item unread&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;background:#8a3ffc&quot;&gt;&lt;/div&gt;&lt;div&gt;
+      &lt;span class=&quot;pill amber&quot;&gt;Attestation · Due Fri&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;All Teams&lt;/span&gt;
+      &lt;div class=&quot;t&quot;&gt;Updated hardship program script (Q1)&lt;/div&gt;
+      &lt;div class=&quot;meta&quot;&gt;Legal &amp;amp; Compliance · Priority High · Read and confirm&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;item unread&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;background:#f5a623&quot;&gt;&lt;/div&gt;&lt;div&gt;
+      &lt;span class=&quot;pill purple&quot;&gt;Fraud trend&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Fraud Ops, Customer Ops&lt;/span&gt;
+      &lt;div class=&quot;t&quot;&gt;Spike in &quot;refund to new card&quot; social engineering calls&lt;/div&gt;
+      &lt;div class=&quot;meta&quot;&gt;Fraud Ops · Priority High · 3 new reports today&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;item unread&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;background:#4a4af4&quot;&gt;&lt;/div&gt;&lt;div&gt;
+      &lt;span class=&quot;pill blue&quot;&gt;Notification&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Customer Ops&lt;/span&gt;
+      &lt;div class=&quot;t&quot;&gt;Holiday hours: Jan 1 queues close at 3pm PT&lt;/div&gt;
+      &lt;div class=&quot;meta&quot;&gt;WFM · Priority Medium&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;item&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;background:#4a4af4&quot;&gt;&lt;/div&gt;&lt;div&gt;
+      &lt;span class=&quot;pill blue&quot;&gt;Notification&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;All Teams&lt;/span&gt;
+      &lt;div class=&quot;t&quot;&gt;New: AI assistant can now process payoff quotes&lt;/div&gt;
+      &lt;div class=&quot;meta&quot;&gt;Care Product Eng · Priority Low · Yesterday&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;item&quot;&gt;&lt;div class=&quot;bar&quot; style=&quot;background:#2ecc71&quot;&gt;&lt;/div&gt;&lt;div&gt;
+      &lt;span class=&quot;pill green&quot;&gt;Incident · Closed&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Affirm Money&lt;/span&gt;
+      &lt;div class=&quot;t&quot;&gt;Resolved: login errors in the Affirm app&lt;/div&gt;
+      &lt;div class=&quot;meta&quot;&gt;Closed 11:20am PT · 46 min impact&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card detail&quot;&gt;
+    &lt;span class=&quot;pill red&quot;&gt;Incident · Ongoing&lt;/span&gt;&lt;span class=&quot;pill&quot;&gt;Priority: High&lt;/span&gt;
+    &lt;h2&gt;Card payments delayed&lt;/h2&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Product impacted&lt;/span&gt;&lt;span&gt;Affirm Card&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Systems impacted&lt;/span&gt;&lt;span&gt;Card processor, Servicing&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Region impacted&lt;/span&gt;&lt;span&gt;US, CA&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;kv&quot;&gt;&lt;span&gt;Timeframe&lt;/span&gt;&lt;span&gt;2:40pm PT – ongoing&lt;/span&gt;&lt;/div&gt;
+    &lt;h3&gt;What agents should say&lt;/h3&gt;
+    &lt;p&gt;&quot;We&#x27;re aware some card purchases are showing as pending longer than usual. Your purchase is safe and will post within a couple of hours. There&#x27;s no need to pay twice or open a dispute.&quot;&lt;/p&gt;
+    &lt;h3&gt;Do / don&#x27;t&lt;/h3&gt;
+    &lt;p&gt;✅ Tag case with Incident taxonomy&lt;br&gt;❌ Don&#x27;t submit disputes for pending charges&lt;br&gt;❌ Don&#x27;t issue courtesy credits&lt;/p&gt;
+    &lt;div class=&quot;ai&quot;&gt;&lt;b&gt;AI assistant&lt;/b&gt;You have 3 open cases that mention pending card charges. I&#x27;ve tagged them with this incident and drafted replies using the script above.&lt;br&gt;&lt;span class=&quot;btn&quot; style=&quot;margin-top:6px&quot;&gt;Review drafts&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;src&quot;&gt;Source: Salesforce Announcement__c · Record type: Incidents&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe>
